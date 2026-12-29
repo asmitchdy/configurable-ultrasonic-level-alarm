@@ -4,7 +4,7 @@
 #include <Preferences.h>
 
 const int TRIG_PIN   = 25;
-const int ECHO_PIN   = 26;  // Must connect through the resistor divider
+const int ECHO_PIN   = 26; 
 const int LED_PIN    = 27;
 const int BUZZER_PIN = 18;
 const int UP_PIN     = 32;
