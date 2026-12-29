@@ -1,0 +1,9 @@
+test,reference_cm,reading_1_cm,reading_2_cm,reading_3_cm,status,notes
+bench_accuracy,10,9.6,9.2,9.9,,three filtered readings
+bench_accuracy,15,15.0,14.7,14.8,,three filtered readings
+bench_accuracy,20,19.9,20.2,19.9,,three filtered readings
+box_repeatability,15,15.3,15.7,15.7,NORMAL,flat cardboard target; setpoint 10.0 cm
+box_repeatability,9,9.6,9.9,9.3,HIGH LEVEL,flat cardboard target; setpoint 10.0 cm
+empty_box_baseline,,,,,NORMAL,"representative 27.5 cm; observed range 26.9 to 27.8 cm"
+hysteresis_transition,10,,,,HIGH LEVEL,"activated near 9.6 cm reading; returned to NORMAL beyond about 10.5 cm ruler distance"
+sensor_fault,,,,,SENSOR_FAULT,"warning after three missed Echo readings; cleared after reconnecting sensor"
