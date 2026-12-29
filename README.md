@@ -99,8 +99,6 @@ The empty-box reading was about 27.5 cm. After cutting a loading opening, readin
 
 A flat cardboard target gave steadier readings than crumpled paper alone. Crumpled paper has a soft, uneven surface that can scatter or weaken ultrasonic echoes. A flat card placed on top of the contents is a more repeatable test surface.
 
-Measure from the front rim of a sonar drum along its line of sight to the target. Breadboard rails are not distance references.
-
 ## Firmware
 
 The project is programmed in the Arduino IDE for ESP32. The sketch uses Wire, Adafruit GFX, Adafruit SSD1306, and the ESP32 Preferences library. The current working sketch should be added to this repository as an Arduino .ino file so others can reproduce the build.
