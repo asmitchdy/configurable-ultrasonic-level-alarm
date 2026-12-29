@@ -1,6 +1,6 @@
 test,reference_cm,reading_1_cm,reading_2_cm,reading_3_cm,status,notes
-bench_accuracy,10,9.6,9.2,9.9,not_recorded,three filtered readings
-bench_accuracy,15,15.0,14.7,14.8,not_recorded,three filtered readings
-bench_accuracy,20,19.9,20.2,19.9,not_recorded,three filtered readings
+bench_accuracy,10,9.6,9.2,9.9,HIGH LEVEL,setpoint 10.0 cm
+bench_accuracy,15,15.0,14.7,14.8,NORMAL,setpoint 10.0 cm
+bench_accuracy,20,19.9,20.2,19.9,NORMAL,setpoint 10.0 cm
 box_repeatability,15,15.3,15.7,15.7,NORMAL,flat cardboard target; setpoint 10.0 cm
 box_repeatability,9,9.6,9.9,9.3,HIGH LEVEL,flat cardboard target; setpoint 10.0 cm
