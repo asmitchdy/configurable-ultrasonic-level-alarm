@@ -3,7 +3,6 @@
 #include <Adafruit_SSD1306.h>
 #include <Preferences.h>
 
-// ---------- Pin connections ----------
 const int TRIG_PIN   = 25;
 const int ECHO_PIN   = 26;  // Must connect through the resistor divider
 const int LED_PIN    = 27;
@@ -11,32 +10,25 @@ const int BUZZER_PIN = 18;
 const int UP_PIN     = 32;
 const int DOWN_PIN   = 33;
 
-// OLED I2C pins
 const int OLED_SDA = 21;
 const int OLED_SCL = 22;
-
-// ---------- OLED ----------
 const int SCREEN_WIDTH = 128;
 const int SCREEN_HEIGHT = 64;
 
 Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1);
 bool oledReady = false;
 
-// ---------- Saved alarm limit ----------
 Preferences settings;
 float alarmSetpointCm = 10.0;
 
-// ---------- Alarm behaviour ----------
 const float ALARM_CLEAR_MARGIN_CM = 1.0;
 bool alarmActive = false;
 
-// ---------- Sensor fault behaviour ----------
 const int SENSOR_FAULT_AFTER = 3;
 int consecutiveNoEcho = 0;
 bool sensorFaultActive = false;
 bool lastReadingValid = false;
 
-// ---------- Button debounce ----------
 const unsigned long DEBOUNCE_MS = 35;
 
 int upLastRaw = HIGH;
@@ -47,7 +39,6 @@ int downLastRaw = HIGH;
 int downStableState = HIGH;
 unsigned long downLastChangeMs = 0;
 
-// ---------- Distance filter ----------
 const int FILTER_SIZE = 5;
 float distanceSamples[FILTER_SIZE];
 int sampleCount = 0;
@@ -59,10 +50,7 @@ unsigned long lastDisplayUpdateMs = 0;
 const unsigned long SENSOR_INTERVAL_MS = 70;
 const unsigned long DISPLAY_INTERVAL_MS = 200;
 
-// Existing small correction from your earlier measurements
 const float DISTANCE_CORRECTION_CM = -0.2;
-
-// ------------------------------------------------------------
 
 float readDistanceCm() {
   digitalWrite(TRIG_PIN, LOW);
@@ -72,7 +60,6 @@ float readDistanceCm() {
   delayMicroseconds(10);
   digitalWrite(TRIG_PIN, LOW);
 
-  // A timeout means the sensor did not return an echo.
   unsigned long duration = pulseIn(ECHO_PIN, HIGH, 30000UL);
 
   if (duration == 0) {
@@ -105,7 +92,6 @@ float getFilteredDistanceCm() {
     sorted[i] = distanceSamples[i];
   }
 
-  // Sort the samples and use the middle value (median).
   for (int i = 0; i < sampleCount - 1; i++) {
     for (int j = i + 1; j < sampleCount; j++) {
       if (sorted[j] < sorted[i]) {
@@ -141,7 +127,6 @@ void changeSetpoint(float amount) {
 void updateButtons() {
   unsigned long now = millis();
 
-  // UP: GPIO32 connects to GND while pressed.
   int upRaw = digitalRead(UP_PIN);
 
   if (upRaw != upLastRaw) {
@@ -158,7 +143,6 @@ void updateButtons() {
     }
   }
 
-  // DOWN: GPIO33 connects to GND while pressed.
   int downRaw = digitalRead(DOWN_PIN);
 
   if (downRaw != downLastRaw) {
@@ -177,11 +161,9 @@ void updateButtons() {
 }
 
 void updateAlarm(float distanceCm) {
-  // Turn on at or below the chosen limit.
   if (distanceCm <= alarmSetpointCm) {
     alarmActive = true;
   }
-  // Clear only after moving 1 cm above the limit.
   else if (distanceCm >= alarmSetpointCm + ALARM_CLEAR_MARGIN_CM) {
     alarmActive = false;
   }
@@ -246,7 +228,6 @@ void setup() {
   digitalWrite(LED_PIN, LOW);
   digitalWrite(BUZZER_PIN, LOW);
 
-  // Load saved limit, or use 10 cm the first time.
   settings.begin("levelAlarm", false);
   alarmSetpointCm = settings.getFloat("limitCm", 10.0f);
   alarmSetpointCm = constrain(alarmSetpointCm, 5.0f, 20.0f);
@@ -307,8 +288,6 @@ void loop() {
         sensorFaultActive = true;
       }
 
-      // Keep an existing level alarm active. If the sensor has
-      // missed three echoes, also warn about the sensor fault.
       bool warningActive = alarmActive || sensorFaultActive;
 
       digitalWrite(LED_PIN, warningActive ? HIGH : LOW);
