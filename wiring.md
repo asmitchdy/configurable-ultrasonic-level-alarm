@@ -32,7 +32,8 @@ HC-SR04 ECHO ──[1 kΩ]────●
 
 ```
 The GPIO26 wire connects at the junction after the first resistor. The remaining two resistors continue from that junction to GND.
-Notes
+
+## Notes
 - The HC-SR04 drums face into the box, with a clear path to the contents.
 - Button inputs use the ESP32's internal pull-up resistors, so each button connects its GPIO pin to GND when pressed.
 - Keep the buzzer's middle pin disconnected, as confirmed for the module used in this build.
