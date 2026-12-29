@@ -101,7 +101,13 @@ A flat cardboard target gave steadier readings than crumpled paper alone. Crumpl
 
 ## Firmware
 
-The project is programmed in the Arduino IDE for ESP32. The sketch uses Wire, Adafruit GFX, Adafruit SSD1306, and the ESP32 Preferences library. The current working sketch should be added to this repository as an Arduino .ino file so others can reproduce the build.
+The project is programmed in the Arduino IDE for ESP32. The sketch uses Wire, Adafruit GFX, Adafruit SSD1306, and the ESP32 Preferences library.
+
+## Project files
+
+- [Firmware sketch](ultrasonic_level_alarm.ino)
+- [Wiring guide](wiring.md)
+- [Validation data](validation.csv)
 
 ## Limitations and next improvements
 
